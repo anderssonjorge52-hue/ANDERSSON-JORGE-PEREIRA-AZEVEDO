@@ -19,37 +19,36 @@
         background-color: #050505;
         color: #fafafa;
         overflow-x: hidden;
+        margin: 0;
       }
       .font-heading {
         font-family: 'Montserrat', sans-serif;
       }
-      .font-poppins {
-        font-family: 'Poppins', sans-serif;
-      }
       
-      /* Custom Scrollbar */
-      ::-webkit-scrollbar {
-        width: 8px;
-      }
-      ::-webkit-scrollbar-track {
-        background: #09090b;
-      }
-      ::-webkit-scrollbar-thumb {
-        background: #27272a;
-        border-radius: 10px;
-      }
-      ::-webkit-scrollbar-thumb:hover {
-        background: var(--max-green);
+      /* Sistema de Revelação de Seções */
+      .reveal {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        will-change: opacity, transform;
       }
 
-      /* Premium Texture */
+      .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Scrollbar Personalizada */
+      ::-webkit-scrollbar { width: 8px; }
+      ::-webkit-scrollbar-track { background: #09090b; }
+      ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 10px; }
+      ::-webkit-scrollbar-thumb:hover { background: var(--max-green); }
+
+      /* Efeitos Visuais */
       .noise-overlay {
         position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        content: "";
+        top: 0; left: 0;
+        width: 100%; height: 100%;
         opacity: .03;
         z-index: 9999;
         pointer-events: none;
@@ -62,128 +61,68 @@
         border: 1px solid rgba(255, 255, 255, 0.08);
       }
 
-      .text-glow {
-        text-shadow: 0 0 20px rgba(34, 197, 94, 0.4);
-      }
-
-      .btn-premium {
-        position: relative;
-        overflow: hidden;
-        transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+      @keyframes spin {
+        to { transform: rotate(360deg); }
       }
       
-      .btn-premium::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: -100%;
-        width: 100%;
-        height: 100%;
-        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
-        transition: 0.5s;
+      @keyframes float {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-10px); }
       }
-      
-      .btn-premium:hover::before {
-        left: 100%;
-        transition: 0.6s;
-      }
+      .animate-float { animation: float 4s ease-in-out infinite; }
 
-      .btn-premium:active {
-        transform: scale(0.96);
-      }
-
-      /* Dynamic CTA Animation */
       @keyframes cta-pulse {
         0%, 100% { transform: scale(1); }
         50% { transform: scale(1.02); }
       }
-
-      @keyframes shimmer-sweep {
-        0% { left: -100%; }
-        20%, 100% { left: 100%; }
-      }
-
-      .animate-dynamic-button {
-        animation: cta-pulse 2s infinite ease-in-out;
-      }
-
-      .animate-dynamic-button::after {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: -100%;
-        width: 50%;
-        height: 100%;
-        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
-        animation: shimmer-sweep 4s infinite ease-in-out;
-        pointer-events: none;
-      }
-
-      /* Reveal on Scroll */
-      .reveal {
-        opacity: 0;
-        transform: translateY(30px);
-        transition: all 1s cubic-bezier(0.19, 1, 0.22, 1);
-      }
-
-      .reveal.active {
-        opacity: 1;
-        transform: translateY(0);
-      }
-
-      /* Subtle Hover Lift for sections */
-      .hover-lift {
-        transition: transform 0.3s ease, box-shadow 0.3s ease;
-      }
-      .hover-lift:hover {
-        transform: translateY(-5px);
-      }
-
-      @keyframes float {
-        0% { transform: translateY(0px); }
-        50% { transform: translateY(-10px); }
-        100% { transform: translateY(0px); }
-      }
-      .animate-float {
-        animation: float 4s ease-in-out infinite;
-      }
+      .animate-dynamic-button { animation: cta-pulse 2s infinite ease-in-out; }
     </style>
-  <script type="importmap">
+    
+    <script type="importmap">
 {
   "imports": {
-    "lucide-react": "https://esm.sh/lucide-react@^0.563.0",
-    "react/": "https://esm.sh/react@^19.2.4/",
-    "react": "https://esm.sh/react@^19.2.4",
-    "react-dom/": "https://esm.sh/react-dom@^19.2.4/"
+    "lucide-react": "https://esm.sh/lucide-react@0.460.0",
+    "react": "https://esm.sh/react@19.0.0",
+    "react-dom": "https://esm.sh/react-dom@19.0.0",
+    "react-dom/client": "https://esm.sh/react-dom@19.0.0/client",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "react/": "https://esm.sh/react@^19.2.4/"
   }
 }
 </script>
-</head>
+  </head>
   <body class="selection:bg-green-500/30 selection:text-green-500">
     <div class="noise-overlay"></div>
-    <div id="root"></div>
+    
+    <div id="root">
+      <!-- Loader Inicial -->
+      <div style="height: 100vh; display: flex; align-items: center; justify-content: center; background: #050505;">
+        <div style="width: 40px; height: 40px; border: 3px solid #1a1a1a; border-top-color: #22c55e; border-radius: 50%; animation: spin 1s linear infinite;"></div>
+      </div>
+    </div>
+
+    <!-- Scripts ao final do body -->
+    <script type="module" src="index.tsx"></script>
+
     <script>
-      // Scroll Reveal logic improved for initial load
-      function reveal() {
-        var reveals = document.querySelectorAll(".reveal");
-        for (var i = 0; i < reveals.length; i++) {
-          var windowHeight = window.innerHeight;
-          var elementTop = reveals[i].getBoundingClientRect().top;
-          // Threshold reduced for top elements
-          var elementVisible = 80;
+      // Lógica de Revelação
+      function handleReveal() {
+        const reveals = document.querySelectorAll(".reveal");
+        const windowHeight = window.innerHeight;
+        reveals.forEach(el => {
+          const elementTop = el.getBoundingClientRect().top;
+          const elementVisible = 100;
           if (elementTop < windowHeight - elementVisible) {
-            reveals[i].classList.add("active");
+            el.classList.add("active");
           }
-        }
+        });
       }
       
-      // Execute reveal multiple times to ensure visibility
-      window.addEventListener("scroll", reveal);
-      window.addEventListener("load", reveal);
-      document.addEventListener("DOMContentLoaded", reveal);
-      
-      // Immediate execution check
-      setInterval(reveal, 1000);
+      window.addEventListener("scroll", handleReveal);
+      window.addEventListener("load", () => {
+        handleReveal();
+        setTimeout(handleReveal, 2000);
+      });
     </script>
   </body>
 </html>
