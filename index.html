@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-pt-[100px]">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Max team | High Performance Nutrition</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Montserrat:wght@800;900&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --max-green: #22c55e;
+        --max-gold: #C9A24D;
+      }
+      body {
+        font-family: 'Poppins', sans-serif;
+        scroll-behavior: smooth;
+        background-color: #050505;
+        color: #fafafa;
+        overflow-x: hidden;
+      }
+      .font-heading {
+        font-family: 'Montserrat', sans-serif;
+      }
+      .font-poppins {
+        font-family: 'Poppins', sans-serif;
+      }
+      
+      /* Custom Scrollbar */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #09090b;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #27272a;
+        border-radius: 10px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: var(--max-green);
+      }
+
+      /* Premium Texture */
+      .noise-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        content: "";
+        opacity: .03;
+        z-index: 9999;
+        pointer-events: none;
+        background-image: url("https://grainy-gradients.vercel.app/noise.svg");
+      }
+
+      .glass {
+        background: rgba(255, 255, 255, 0.03);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .text-glow {
+        text-shadow: 0 0 20px rgba(34, 197, 94, 0.4);
+      }
+
+      .btn-premium {
+        position: relative;
+        overflow: hidden;
+        transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+      }
+      
+      .btn-premium::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+        transition: 0.5s;
+      }
+      
+      .btn-premium:hover::before {
+        left: 100%;
+        transition: 0.6s;
+      }
+
+      .btn-premium:active {
+        transform: scale(0.96);
+      }
+
+      /* Dynamic CTA Animation */
+      @keyframes cta-pulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.02); }
+      }
+
+      @keyframes shimmer-sweep {
+        0% { left: -100%; }
+        20%, 100% { left: 100%; }
+      }
+
+      .animate-dynamic-button {
+        animation: cta-pulse 2s infinite ease-in-out;
+      }
+
+      .animate-dynamic-button::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 50%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+        animation: shimmer-sweep 4s infinite ease-in-out;
+        pointer-events: none;
+      }
+
+      /* Reveal on Scroll */
+      .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 1s cubic-bezier(0.19, 1, 0.22, 1);
+      }
+
+      .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Subtle Hover Lift for sections */
+      .hover-lift {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+      .hover-lift:hover {
+        transform: translateY(-5px);
+      }
+
+      @keyframes float {
+        0% { transform: translateY(0px); }
+        50% { transform: translateY(-10px); }
+        100% { transform: translateY(0px); }
+      }
+      .animate-float {
+        animation: float 4s ease-in-out infinite;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "lucide-react": "https://esm.sh/lucide-react@^0.563.0",
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "react": "https://esm.sh/react@^19.2.4",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/"
+  }
+}
+</script>
+</head>
+  <body class="selection:bg-green-500/30 selection:text-green-500">
+    <div class="noise-overlay"></div>
+    <div id="root"></div>
+    <script>
+      // Scroll Reveal logic improved for initial load
+      function reveal() {
+        var reveals = document.querySelectorAll(".reveal");
+        for (var i = 0; i < reveals.length; i++) {
+          var windowHeight = window.innerHeight;
+          var elementTop = reveals[i].getBoundingClientRect().top;
+          // Threshold reduced for top elements
+          var elementVisible = 80;
+          if (elementTop < windowHeight - elementVisible) {
+            reveals[i].classList.add("active");
+          }
+        }
+      }
+      
+      // Execute reveal multiple times to ensure visibility
+      window.addEventListener("scroll", reveal);
+      window.addEventListener("load", reveal);
+      document.addEventListener("DOMContentLoaded", reveal);
+      
+      // Immediate execution check
+      setInterval(reveal, 1000);
+    </script>
+  </body>
+</html>
